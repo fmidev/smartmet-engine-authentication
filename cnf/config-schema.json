@@ -1,0 +1,29 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "engines.authentication",
+  "package": "smartmet-engine-authentication",
+  "format": "libconfig",
+  "doc": "Authentication engine: API key authorizations read from PostgreSQL.",
+  "root": {
+    "type": "group",
+    "settings": {
+      "disabled": { "type": "bool", "default": false, "doc": "Do not start the engine: a dummy engine without authorizations is used instead." },
+      "default_access_is_allow": { "type": "bool", "mandatory": true, "doc": "Allow access to services that have no authorization rules." },
+      "database": {
+        "type": "group",
+        "mandatory": true,
+        "settings": {
+          "host": { "type": "string", "mandatory": true },
+          "port": { "type": "int", "mandatory": true, "min": 1, "max": 65535 },
+          "database": { "type": "string", "mandatory": true },
+          "schema": { "type": "string", "mandatory": true },
+          "username": { "type": "string", "mandatory": true, "secret": true },
+          "password": { "type": "string", "mandatory": true, "secret": true },
+          "auth_table": { "type": "string", "mandatory": true, "doc": "Table of the API key authorizations." },
+          "token_table": { "type": "string", "mandatory": true, "doc": "Table of the tokens of the API keys." },
+          "update_interval_seconds": { "type": "int", "mandatory": true, "min": 1, "unit": "seconds", "doc": "Interval of reloading the tables." }
+        }
+      }
+    }
+  }
+}
