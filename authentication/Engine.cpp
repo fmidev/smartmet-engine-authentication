@@ -204,8 +204,6 @@ class AuthEngine final : public Engine
  public:
   explicit AuthEngine(const char* theConfigFile);
 
-  ~AuthEngine() override = default;
-
   AuthEngine(const AuthEngine& other) = delete;
   AuthEngine& operator=(const AuthEngine& other) = delete;
   AuthEngine(AuthEngine&& other) = delete;

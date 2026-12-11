@@ -17,7 +17,6 @@ class Engine : public SmartMet::Spine::SmartMetEngine
   // to avoid plugin loading errors when engine is referenced but not configured to be used.
  public:
   Engine() = default;
-  ~Engine() override = default;
 
   Engine(const Engine& other) = delete;
   Engine& operator=(const Engine& other) = delete;
